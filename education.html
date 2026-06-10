@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advancement Unlocked - Achievements and Skills</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="gallery/logo.png">
+
+</head>
+<body class="advancement-page">
+
+  <div class="pixel-text top-left" id="current-date">Date</div>
+  <div class="pixel-text top-right" id="current-time">Time</div>
+
+  <div class="menu-container">
+    
+    <h1 class="advancement-title">Advancement Unlocked</h1>
+    
+    <h2 class="sub-title">Current Education: Kindergarten (Smart Reader Kids)</h2>
+
+    <div class="grid-display">
+      
+      <div class="quadrant-cell border-bottom border-right">
+        <h3>Mathematics &amp; Cognitive</h3>
+        <div class="cell-content">
+          <p>He can count up untill 1000.</p>
+          <p>He also can do basic plus and minus!.</p>
+        </div>
+      </div>
+
+      <div class="quadrant-cell border-bottom">
+        <h3>Language &amp; Communication</h3>
+        <div class="cell-content">
+          <p>English: Fluent for his age. He can use past tense sentences.</p>
+          <p>Melayu Sarawak: Intermediate. Sometimes questionable.</p>
+        </div>
+      </div>
+
+      <div class="quadrant-cell border-right">
+        <h3>Spiritual &amp; Religious</h3>
+        <div class="cell-content">
+          <p>He can recite Al-Fatihah fluently. 3 Qul soon!</p>
+          <p>He started to get curious about praying now as his parents started teaching it at a very young age.</p>
+        </div>
+      </div>
+
+      <div class="quadrant-cell">
+        <h3>Competitive Achievements &amp; Awards</h3>
+        <div class="cell-content">
+          <p>Achievement Unlocked! 2nd Place – Smart Achiever 2025 Tadris (Tahap 1).</p>
+          <p>More to go...</p>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="index.html" class="back-button return-btn">Return to Main Menu</a>
+  </div>
+
+  <script>
+    function updateDateTime() {
+      const now = new Date();
+      const dateStr = (now.getMonth() + 1) + "/" + now.getDate() + "/" + now.getFullYear();
+      document.getElementById("current-date").innerText = dateStr;
+      
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      
+      document.getElementById("current-time").innerText = hours + ":" + minutes + ":" + seconds + " " + ampm;
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+  </script>
+
+</body>
+</html>

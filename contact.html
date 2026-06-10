@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Connected!</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="gallery/logo.png">
+  
+  <style>
+
+    /* MINECRAFT BOX */
+    
+    /* The dark grey Minecraft background box layout panel */
+    .minecraft-spawn-box {
+      background-color: #2e2e2e !important;  
+      border: 4px solid #1c1c1c !important; 
+      padding: 25px 30px !important;
+      margin: 35px auto !important;          
+      max-width: 720px !important;
+      width: 90% !important;
+      box-sizing: border-box !important;
+      text-align: center !important;
+      box-shadow: 4px 4px 0px #000000 !important; 
+    }
+
+    /* Bright green server banner heading string */
+    .minecraft-spawn-box .spawn-header {
+      color: #55ff55 !important;             
+      font-size: 18px !important;
+      margin: 0 0 15px 0 !important;
+      line-height: 1.4 !important;
+      font-weight: normal !important;
+    }
+
+    /* White paragraph information description data line */
+    .minecraft-spawn-box .spawn-text {
+      font-size: 14px !important;
+      color: #ffffff !important;            
+      line-height: 1.6 !important;
+      margin: 0 0 15px 0 !important;
+    }
+
+    /* Bright yellow command linkage info line */
+    .minecraft-spawn-box .spawn-cmd {
+      font-size: 14px !important;
+      color: #ffff55 !important;            
+      margin: 0 !important;
+      line-height: 1.4 !important;
+    }
+
+    /* Inline data coloring target hook */
+    .minecraft-spawn-box .highlight-yellow {
+      color: #ffff55 !important;
+
+      
+    }
+  </style>
+</head>
+<body class="advancement-page">
+
+  <div class="pixel-text top-left" id="current-date">6/11/2026</div>
+  <div class="pixel-text top-right" id="current-time">12:28:43 AM</div>
+
+  <div class="menu-container">
+    
+    <h1 class="contact-title">Contact</h1>
+
+    <div class="remark-note">
+  <p class="main-remark-text">Since he is still a Level 6 Adventurer currently exploring the early stages of life, his map is expanding every single day. Please guide him with kindness!</p>
+</div>
+
+    <div class="minecraft-spawn-box">
+      <h3 class="spawn-header">NEW SPAWN POINT FOUND!</h3>
+      <p class="spawn-text">Player 2 is invited to join the server for weekend playdates or play Minecraft together.</p>
+      <p class="spawn-cmd">Connect Link: <span class="highlight-yellow">razzylilzzy90@yahoo.com</span></p>
+    </div>
+
+    <a href="index.html" class="back-button return-btn">Return to Main Menu</a>
+  </div>
+
+  <script>
+    function updateDateTime() {
+      const now = new Date();
+      const dateStr = (now.getMonth() + 1) + "/" + now.getDate() + "/" + now.getFullYear();
+      document.getElementById("current-date").innerText = dateStr;
+      
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12;
+      hours = hours ? hours : 12; // Formats 0 into 12
+      
+      document.getElementById("current-time").innerText = hours + ":" + minutes + ":" + seconds + " " + ampm;
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+  </script>
+
+</body>
+</html>
